@@ -3,12 +3,12 @@
 dcdoc io-read \
         --inputs index.js \
       dcdoc-parse \
-        --section-matchers ~/Documents/dcdoc-zone/parse/lib/matcher/section/short/*.js \
-        --block-matchers ~/Documents/dcdoc-zone/parse/lib/matcher/block/short.js  \
+        --blocks ~/Documents/dcdoc-zone/dcdoc/parse/lib/block/short.js \
+        --quick-match ~/Documents/dcdoc-zone/dcdoc/parse/lib/quick-match.js \
       array-to-tree \
       render-tree \
-        --registry ~/Documents/dcdoc-zone/testbed/tree/byte-size/registry/markdown.js \
-        --type-template block BlockTree \
+        --registry ~/Documents/dcdoc-zone/dcdoc/short-block-tree/index.js \
+        --type-template block-short BlockTree \
         --var baseLevel 1 \
       insert-into-template \
         --template docs/readme.template \

@@ -151,11 +151,11 @@ import byteSize from './node_modules/byte-size/index.js'
 
 <a id="api-byte-size"></a>
 
-- [byte-size](#api-byte-size) <sup><mark>Package</mark></sup>
-  - [`byteSize (bytes, [options])` ⇒ `object`](#api-byteSize) <sup><mark>Function, Default Export</mark></sup>
-    - [`byteSize.defaultOptions (options)`](#api-defaultOptions) <sup><mark>Function</mark></sup>
-
 ## byte-size
+
+- [byte-size](#api-byte-size) 
+  - [`byteSize (bytes, [options])` ⇒ `object`](#api-byteSize) <sup><mark>Function, Default Export Export</mark></sup>
+    - [`byteSize.defaultOptions (options)`](#api-defaultOptions)
 
 Isomorphic function to convert a bytes value (e.g. 3456) to a human-readable string ('3.5 kB').
 
@@ -166,15 +166,13 @@ Isomorphic function to convert a bytes value (e.g. 3456) to a human-readable str
 - deno >= 2
 - modern browsers
 
-
-
 <a id="api-byteSize"></a>
 
 ### `byteSize (bytes, [options])` ⇒ `object`
 
 Returns an object with the spec `{ value: string, unit: string, long: string }`. The returned object defines a `toString` method meaning it can be used in any string context.
 
-**Type**: Function, Default Export  
+**Type**: Function  
 **Returns**: `object`
 
 **Params**

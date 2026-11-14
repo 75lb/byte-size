@@ -1,10 +1,9 @@
 /*~
-byte-size
+byte-size ¬byte-size¬
 
 Isomorphic function to convert a bytes value (e.g. 3456) to a human-readable string ('3.5 kB').
 
 Data
-  id: byte-size
   codeType: Package
   dependencies: None
   supported:
@@ -127,7 +126,7 @@ class ByteSize {
 }
 
 /*~
-`byteSize (bytes, [options])` ⇒ `object`
+`byteSize (bytes, [options])` ⇒ `object` ¬byte-size > byteSize¬
 
 Returns an object with the spec `{ value: string, unit: string, long: string }`. The returned object defines a `toString` method meaning it can be used in any string context.
 
@@ -143,9 +142,9 @@ Params
   [options.locale]      | string\|string[] | *Node >=13 or modern browser only - on earlier platforms this option is ignored*. The locale to use for number formatting (e.g. `'de-DE'`). Defaults to your system locale. Passed directly into [Intl.NumberFormat()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat).
 
 Data
-  id: byteSize
-  parent: byte-size
-  codeType: Function, Default Export
+  codeType: Function
+  exportType: Default
+  treeLabelMark: Function, Default Export
   returns: object
 */
 function byteSize (bytes, options) {
@@ -153,7 +152,7 @@ function byteSize (bytes, options) {
 }
 
 /*~
-`byteSize.defaultOptions (options)`
+`byteSize.defaultOptions (options)` ¬byteSize > defaultOptions¬
 
 Set the default `byteSize` options for the duration of the process.
 
@@ -163,8 +162,6 @@ Params
   options               | object           | A `byteSize` options object.
 
 Data
-  id: defaultOptions
-  parent: byteSize
   codeType: Function
 */
 byteSize.defaultOptions = function (options) {
