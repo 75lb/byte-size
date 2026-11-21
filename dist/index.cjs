@@ -1,15 +1,17 @@
 'use strict';
 
 /*~
-byte-size
+byte-size ¬byte-size¬
 
 Isomorphic function to convert a bytes value (e.g. 3456) to a human-readable string ('3.5 kB').
 
 Data
-  id: byte-size
   codeType: Package
   dependencies: None
-  supported: Node.js >= v12.17, deno >= 2, modern browsers
+  supported:
+  - Node.js >= v12.17
+  - deno >= 2
+  - modern browsers
 */
 
 let defaultOptions = {};
@@ -126,26 +128,23 @@ class ByteSize {
 }
 
 /*~
-`byteSize (bytes, [options])` ⇒ `object`
+`byteSize (bytes, [options])` ⇒ `object` ¬byte-size > byteSize¬
 
 Returns an object with the spec `{ value: string, unit: string, long: string }`. The returned object defines a `toString` method meaning it can be used in any string context.
 
 Params
-  Param                 | Type             | Description
-  ---                   | ---              | ---
-  bytes                 | number           | The bytes value to convert.
-  [options]             | object           | Optional config.
-  [options.precision]   | number           | Number of decimal places. Defaults to `1`.
-  [options.units]       | string           | Specify `'metric'`, `'iec'`, `'metric_octet'`, `'iec_octet'` or the name of a property from the custom units table in `options.customUnits`. Defaults to `metric`.
-  [options.customUnits] | object           | An object containing one or more custom unit lookup tables.
-  [options.toStringFn]  | function         | A `toString` function to override the default.
-  [options.locale]      | string\|string[] | *Node >=13 or modern browser only - on earlier platforms this option is ignored*. The locale to use for number formatting (e.g. `'de-DE'`). Defaults to your system locale. Passed directed into [Intl.NumberFormat()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat).
+  - "bytes                 | number           | The bytes value to convert."
+  - "[options]             | object           | Optional config."
+  - "[options.precision]   | number           | Number of decimal places. Defaults to `1`."
+  - "[options.units]       | string           | Specify `'metric'`, `'iec'`, `'metric_octet'`, `'iec_octet'` or the name of a property from the custom units table in `options.customUnits`. Defaults to `metric`."
+  - "[options.customUnits] | object           | An object containing one or more custom unit lookup tables."
+  - "[options.toStringFn]  | function         | A `toString` function to override the default."
+  - "[options.locale]      | string|string[]  | *Node >=13 or modern browser only - on earlier platforms this option is ignored*. The locale to use for number formatting (e.g. `'de-DE'`). Defaults to your system locale. Passed directly into [Intl.NumberFormat()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat)."
 
 Data
-  id: byteSize
-  parent: byte-size
-  mark: Default Export
-  codeType: Exported function
+  codeType: Function
+  exportType: Default
+  treeLabelMark: Function, Default Export
   returns: object
 */
 function byteSize (bytes, options) {
@@ -153,18 +152,15 @@ function byteSize (bytes, options) {
 }
 
 /*~
-`byteSize.defaultOptions (options)`
+`byteSize.defaultOptions (options)` ¬byteSize > defaultOptions¬
 
 Set the default `byteSize` options for the duration of the process.
 
 Params
-  Param                 | Type             | Description
-  ---                   | ---              | ---
-  options               | object           | A `byteSize` options object.
+  - options               | object           | A `byteSize` options object.
 
 Data
-  id: defaultOptions
-  parent: byteSize
+  codeType: Function
 */
 byteSize.defaultOptions = function (options) {
   defaultOptions = options;
