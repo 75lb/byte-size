@@ -188,6 +188,7 @@ bytes                 | number           | The bytes value to convert.
 [options.customUnits] | object           | An object containing one or more custom unit lookup tables.
 [options.toStringFn]  | function         | A `toString` function to override the default.
 [options.locale]      | string\|string[] | *Node >=13 or modern browser only - on earlier platforms this option is ignored*. The locale to use for number formatting (e.g. `'de-DE'`). Defaults to your system locale. Passed directly into [Intl.NumberFormat()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat).
+  [options.useGrouping] | boolean\|string  | The `useGrouping` option passed to [Intl.NumberFormat()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#usegrouping). Set to `false` to disable grouping separators (e.g. `1,234` or `1.234`) and avoid locale differences. Defaults to the `Intl.NumberFormat` default.
 
 <a id="api-defaultOptions"></a>
 
