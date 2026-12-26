@@ -435,6 +435,13 @@ test.set('options.locale with precision 2', function () {
   return result.value
 })
 
+test.set('options.useGrouping: false removes grouping separators', function () {
+  const raw = byteSize(1022, { locale: 'en-US', units: 'iec', useGrouping: false })
+  a.equal(raw.value, '1022')
+  const grouped = byteSize(1022, { locale: 'en-US', units: 'iec' })
+  a.equal(grouped.value, '1,022')
+})
+
 test.set('small number with precision', function () {
   const result = byteSize(15.123456789, { precision: 3 })
   a.equal(result.value, '15.123')
