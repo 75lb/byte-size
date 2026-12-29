@@ -435,11 +435,19 @@ test.set('options.locale with precision 2', function () {
   return result.value
 })
 
-test.set('options.useGrouping: false removes grouping separators', function () {
-  const raw = byteSize(1022, { locale: 'en-US', units: 'iec', useGrouping: false })
+test.set('options.numberFormat controls number formatting', function () {
+  const raw = byteSize(1022, { locale: 'en-US', units: 'iec', numberFormat: { useGrouping: false } })
   a.equal(raw.value, '1022')
   const grouped = byteSize(1022, { locale: 'en-US', units: 'iec' })
   a.equal(grouped.value, '1,022')
+})
+
+test.set('options.numberFormat.maximumFractionDigits overrides precision', function () {
+  const options = { locale: 'en-US', precision: 1, numberFormat: { maximumFractionDigits: 2 } }
+  a.equal(byteSize(1.234, options).value, '1.23')
+  a.equal(byteSize(999.96, options).toString(), '999.96 B')
+  a.equal(byteSize(1.234, { locale: 'en-US', precision: 2, numberFormat: { maximumFractionDigits: 1 } }).value, '1.2')
+  a.equal(byteSize(1.23, { precision: 1 }).value, '1.2')
 })
 
 test.set('small number with precision', function () {

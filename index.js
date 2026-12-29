@@ -80,6 +80,11 @@ class ByteSize {
     Object.assign(referenceTables, options.customUnits)
     const prefix = bytes < 0 ? '-' : ''
     bytes = Math.abs(bytes)
+    const formatOptions = Object.assign({
+      style: 'decimal',
+      maximumFractionDigits: options.precision
+    }, options.numberFormat)
+    const precision = formatOptions.maximumFractionDigits === undefined ? options.precision : formatOptions.maximumFractionDigits
     const table = referenceTables[options.units]
     if (table) {
       /* It's necessary to lookup the unit range twice since it's possible to round the input value up into the range above */
@@ -87,10 +92,10 @@ class ByteSize {
       const units1 = table.find(u => bytes >= u.from && bytes < u.to)
       if (units1) {
         if (units1.from === 0) {
-          const roundedUnitValue = roundDecimal(bytes, options.precision)
+          const roundedUnitValue = roundDecimal(bytes, precision)
           roundedBytes = roundedUnitValue
         } else {
-          const roundedUnitValue = roundDecimal(bytes / units1.from, options.precision)
+          const roundedUnitValue = roundDecimal(bytes / units1.from, precision)
           roundedBytes = roundedUnitValue * units1.from
         }
         const units2 = table.find(u => roundedBytes >= u.from && roundedBytes < u.to)
@@ -100,11 +105,6 @@ class ByteSize {
       }
 
       if (units) {
-        const formatOptions = {
-          style: 'decimal',
-          maximumFractionDigits: options.precision
-        }
-        if (options.useGrouping !== undefined) formatOptions.useGrouping = options.useGrouping
         const defaultFormat = new Intl.NumberFormat(options.locale, formatOptions)
         const value = units.from === 0
           ? prefix + defaultFormat.format(bytes)
@@ -143,7 +143,7 @@ Params
   [options.customUnits] | object           | An object containing one or more custom unit lookup tables.
   [options.toStringFn]  | function         | A `toString` function to override the default.
   [options.locale]      | string\|string[] | *Node >=13 or modern browser only - on earlier platforms this option is ignored*. The locale to use for number formatting (e.g. `'de-DE'`). Defaults to your system locale. Passed directly into [Intl.NumberFormat()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat).
-  [options.useGrouping] | boolean\|string  | The `useGrouping` option passed to [Intl.NumberFormat()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#usegrouping). Set to `false` to disable grouping separators (e.g. `1,234` or `1.234`) and avoid locale differences. Defaults to the `Intl.NumberFormat` default.
+  [options.numberFormat]| object           | Options passed to [Intl.NumberFormat()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#options). `maximumFractionDigits` overrides `precision`.
 
 Data
   id: byteSize
