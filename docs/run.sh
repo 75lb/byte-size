@@ -3,13 +3,15 @@
 # A new doc generation tool is coming soon. Until then, this generation command is local and EXPERIMENTAL.
 
 dcdoc io-read \
-        --text-inputs index.js \
-      parse \
-        --blocks ~/Documents/dcdoc-zone/dcdoc/parse/lib/block/js/tilde-short.js \
-        --quick-match ~/Documents/dcdoc-zone/dcdoc/parse/lib/quick-match.js \
+        --text-files index.js \
+      parse spec \
+        --match-list ~/Documents/dcdoc-zone/dcdoc/parse/lib/match-result.js \
+        --match-list-export JsTilde \
+        --block ~/Documents/dcdoc-zone/dcdoc/short/lib/block.js \
+        --block-export BlockShortTree \
       array-to-tree \
       render-tree \
-        --registry ~/Documents/dcdoc-zone/dcdoc/short-block-tree/index.js \
+        --registry ~/Documents/dcdoc-zone/dcdoc/short/lib/md-template.js \
         --type-template short BlockTree \
         --var baseLevel 1 \
       insert-into-template \

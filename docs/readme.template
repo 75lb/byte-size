@@ -149,7 +149,7 @@ import byteSize from './node_modules/byte-size/index.js'
 
 # API Reference
 
-${data.body}
+${data}
 
 * * *
 
