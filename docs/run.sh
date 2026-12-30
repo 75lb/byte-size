@@ -18,3 +18,18 @@ dcdoc io-read \
         --template docs/readme.template \
       body-to-stdout \
       > readme.md
+
+# dcdoc io-read \
+#         --text-files index.js \
+#       parse spec \
+#         --match-list ~/Documents/dcdoc-zone/dcdoc/parse/lib/match-result.js \
+#         --match-list-export JsTilde \
+#         --block ~/Documents/dcdoc-zone/dcdoc/short/lib/block.js \
+#         --block-export BlockShortTree \
+#       array-to-tree \
+#       render-tree \
+#         --registry ~/Documents/dcdoc-zone/dcdoc/short/lib/md-template.js \
+#         --type-template short BlockTree \
+#         --var baseLevel 1 \
+#       body-to-stdout \
+#       > readme.md

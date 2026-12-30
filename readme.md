@@ -153,14 +153,15 @@ import byteSize from './node_modules/byte-size/index.js'
 
 # byte-size
 
-- [byte-size](#api-byte-size) 
-  - [`byteSize (bytes, [options])` ⇒ `object`](#api-byteSize) 
+- [byte-size](#api-byte-size) <sup><mark>Package</mark></sup>
+  - [`byteSize (bytes, [options])` ⇒ `object`](#api-byteSize) <sup><mark>Function, Default Export</mark></sup>
     - [`byteSize.defaultOptions (options)`](#api-defaultOptions)
 
 Isomorphic function to convert a bytes value (e.g. 3456) to a human-readable string ('3.5 kB').
 
-**codeType**: Function  
-**returns**: boolean
+**Type**: Package  
+**Dependencies**: None  
+**Supported engines**: Node.js >= v12.17,deno >= 2,modern browsers
 
 <a id="api-byteSize"></a>
 
@@ -168,21 +169,21 @@ Isomorphic function to convert a bytes value (e.g. 3456) to a human-readable str
 
 Returns an object with the spec `{ value: string, unit: string, long: string }`. The returned object defines a `toString` method meaning it can be used in any string context.
 
-**codeType**: Function  
-**returns**: boolean
+**Type**: Function  
+**Returns**: object
 
 **Params**
 
-| Param                               | Type                                                                                                                                                                                                            | Description                                                                                                                                                                                                                                                                                                                              |
-| ---                                 | ---                                                                                                                                                                                                             | ---                                                                                                                                                                                                                                                                                                                                      |
-| bytes                               | number                                                                                                                                                                                                          | The bytes value to convert.                                                                                                                                                                                                                                                                                                              |
-| [options]                           | object                                                                                                                                                                                                          | Optional config.                                                                                                                                                                                                                                                                                                                         |
-| [options.precision]                 | number                                                                                                                                                                                                          | Number of decimal places. Defaults to `1`.                                                                                                                                                                                                                                                                                               |
-| [options.units]                     | string                                                                                                                                                                                                          | Specify `'metric'`, `'iec'`, `'metric_octet'`, `'iec_octet'` or the name of a property from the custom units table in `options.customUnits`. Defaults to `metric`.                                                                                                                                                                       |
-| [options.customUnits]               | object                                                                                                                                                                                                          | An object containing one or more custom unit lookup tables.                                                                                                                                                                                                                                                                              |
-| [options.toStringFn]                | function                                                                                                                                                                                                        | A `toString` function to override the default.                                                                                                                                                                                                                                                                                           |
-| [options.locale]                    | string&#124;string[]                                                                                                                                                                                            | *Node >=13 or modern browser only - on earlier platforms this option is ignored*. The locale to use for number formatting (e.g. `'de-DE'`). Defaults to your system locale. Passed directly into [Intl.NumberFormat()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat). |
-| [options.numberFormat]&#124; object | Options passed to [Intl.NumberFormat()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#options). `maximumFractionDigits` overrides `precision` |                                                                                                                                                                                                                                                                                                                                          |
+| Param                  | Type                 | Description                                                                                                                                                                                                                                                                                                                              |
+| ---                    | ---                  | ---                                                                                                                                                                                                                                                                                                                                      |
+| bytes                  | number               | The bytes value to convert.                                                                                                                                                                                                                                                                                                              |
+| [options]              | object               | Optional config.                                                                                                                                                                                                                                                                                                                         |
+| [options.precision]    | number               | Number of decimal places. Defaults to `1`.                                                                                                                                                                                                                                                                                               |
+| [options.units]        | string               | Specify `'metric'`, `'iec'`, `'metric_octet'`, `'iec_octet'` or the name of a property from the custom units table in `options.customUnits`. Defaults to `metric`.                                                                                                                                                                       |
+| [options.customUnits]  | object               | An object containing one or more custom unit lookup tables.                                                                                                                                                                                                                                                                              |
+| [options.toStringFn]   | function             | A `toString` function to override the default.                                                                                                                                                                                                                                                                                           |
+| [options.locale]       | string&#124;string[] | *Node >=13 or modern browser only - on earlier platforms this option is ignored*. The locale to use for number formatting (e.g. `'de-DE'`). Defaults to your system locale. Passed directly into [Intl.NumberFormat()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat). |
+| [options.numberFormat] | object               | Options passed to [Intl.NumberFormat()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#options). `maximumFractionDigits` overrides `precision`                                                                                                                          |
 
 
 <a id="api-defaultOptions"></a>
@@ -191,8 +192,7 @@ Returns an object with the spec `{ value: string, unit: string, long: string }`.
 
 Set the default `byteSize` options for the duration of the process.
 
-**codeType**: Function  
-**returns**: boolean
+**Type**: Function
 
 **Params**
 
