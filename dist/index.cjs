@@ -1,15 +1,17 @@
 'use strict';
 
 /*~
-byte-size
+byte-size ¬byte-size¬
 
 Isomorphic function to convert a bytes value (e.g. 3456) to a human-readable string ('3.5 kB').
 
 Data
-  id: byte-size
   codeType: Package
   dependencies: None
-  supported: Node.js >= v12.17, deno >= 2, modern browsers
+  supported:
+  - Node.js >= v12.17
+  - deno >= 2
+  - modern browsers
 */
 
 let defaultOptions = {};
@@ -77,42 +79,43 @@ class ByteSize {
     _options.set(this, options);
 
     Object.assign(referenceTables, options.customUnits);
-    const prefix = bytes < 0 ? '-' : '';
-    bytes = Math.abs(bytes);
-    const formatOptions = Object.assign({
+    const absBytes = Math.abs(bytes);
+    const numberFormatOptions = Object.assign({
       style: 'decimal',
-      maximumFractionDigits: options.precision
+      maximumFractionDigits: options.precision,
+      signDisplay: 'auto'
     }, options.numberFormat);
-    const precision = formatOptions.maximumFractionDigits === undefined ? options.precision : formatOptions.maximumFractionDigits;
+    const precision = numberFormatOptions.maximumFractionDigits === undefined ? options.precision : numberFormatOptions.maximumFractionDigits;
     const table = referenceTables[options.units];
     if (table) {
       /* It's necessary to lookup the unit range twice since it's possible to round the input value up into the range above */
-      let units, roundedBytes;
-      const units1 = table.find(u => bytes >= u.from && bytes < u.to);
-      if (units1) {
-        if (units1.from === 0) {
-          const roundedUnitValue = roundDecimal(bytes, precision);
+      let unitSpec, roundedBytes;
+      const unitSpec1 = table.find(u => absBytes >= u.from && absBytes < u.to);
+      if (unitSpec1) {
+        if (unitSpec1.from === 0) {
+          const roundedUnitValue = roundDecimal(absBytes, precision);
           roundedBytes = roundedUnitValue;
         } else {
-          const roundedUnitValue = roundDecimal(bytes / units1.from, precision);
-          roundedBytes = roundedUnitValue * units1.from;
+          const roundedUnitValue = roundDecimal(absBytes / unitSpec1.from, precision);
+          roundedBytes = roundedUnitValue * unitSpec1.from;
         }
-        const units2 = table.find(u => roundedBytes >= u.from && roundedBytes < u.to);
-        units = units2;
+        const unitSpec2 = table.find(u => roundedBytes >= u.from && roundedBytes < u.to);
+        unitSpec = unitSpec2;
       } else {
-        units = null;
+        unitSpec = null;
       }
 
-      if (units) {
-        const defaultFormat = new Intl.NumberFormat(options.locale, formatOptions);
-        const value = units.from === 0
-          ? prefix + defaultFormat.format(bytes)
-          : prefix + defaultFormat.format(bytes / units.from);
+      if (unitSpec) {
+        const defaultFormat = new Intl.NumberFormat(options.locale, numberFormatOptions);
+
+        const value = unitSpec.from === 0
+          ? defaultFormat.format(bytes)
+          : defaultFormat.format(bytes / unitSpec.from);
         this.value = value;
-        this.unit = units.unit;
-        this.long = units.long;
+        this.unit = unitSpec.unit;
+        this.long = unitSpec.long;
       } else {
-        this.value = prefix + bytes;
+        this.value = String(bytes);
         this.unit = '';
         this.long = '';
       }
@@ -128,27 +131,24 @@ class ByteSize {
 }
 
 /*~
-`byteSize (bytes, [options])` ⇒ `object`
+`byteSize (bytes, [options])` ⇒ `object` ¬byte-size > byteSize¬
 
 Returns an object with the spec `{ value: string, unit: string, long: string }`. The returned object defines a `toString` method meaning it can be used in any string context.
 
 Params
-  Param                 | Type             | Description
-  ---                   | ---              | ---
-  bytes                 | number           | The bytes value to convert.
-  [options]             | object           | Optional config.
-  [options.precision]   | number           | Number of decimal places. Defaults to `1`.
-  [options.units]       | string           | Specify `'metric'`, `'iec'`, `'metric_octet'`, `'iec_octet'` or the name of a property from the custom units table in `options.customUnits`. Defaults to `metric`.
-  [options.customUnits] | object           | An object containing one or more custom unit lookup tables.
-  [options.toStringFn]  | function         | A `toString` function to override the default.
-  [options.locale]      | string\|string[] | *Node >=13 or modern browser only - on earlier platforms this option is ignored*. The locale to use for number formatting (e.g. `'de-DE'`). Defaults to your system locale. Passed directed into [Intl.NumberFormat()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat).
-  [options.numberFormat]| object           | Options passed to [Intl.NumberFormat()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#options). `maximumFractionDigits` overrides `precision`.
+  - "bytes                 | number           | The bytes value to convert."
+  - "[options]             | object           | Optional config."
+  - "[options.precision]   | number           | Number of decimal places. Defaults to `1`."
+  - "[options.units]       | string           | Specify `'metric'`, `'iec'`, `'metric_octet'`, `'iec_octet'` or the name of a property from the custom units table in `options.customUnits`. Defaults to `metric`."
+  - "[options.customUnits] | object           | An object containing one or more custom unit lookup tables."
+  - "[options.toStringFn]  | function         | A `toString` function to override the default."
+  - "[options.locale]      | string|string[]  | *Node >=13 or modern browser only - on earlier platforms this option is ignored*. The locale to use for number formatting (e.g. `'de-DE'`). Defaults to your system locale. Passed directly into [Intl.NumberFormat()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat)."
+  - "[options.numberFormat]| object           | Options passed to [Intl.NumberFormat()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#options). `maximumFractionDigits` overrides `precision`"
 
 Data
-  id: byteSize
-  parent: byte-size
-  mark: Default Export
-  codeType: Exported function
+  codeType: Function
+  exportType: Default
+  treeLabelMark: Function, Default Export
   returns: object
 */
 function byteSize (bytes, options) {
@@ -156,18 +156,15 @@ function byteSize (bytes, options) {
 }
 
 /*~
-`byteSize.defaultOptions (options)`
+`byteSize.defaultOptions (options)` ¬byteSize > defaultOptions¬
 
 Set the default `byteSize` options for the duration of the process.
 
 Params
-  Param                 | Type             | Description
-  ---                   | ---              | ---
-  options               | object           | A `byteSize` options object.
+  - options               | object           | A `byteSize` options object.
 
 Data
-  id: defaultOptions
-  parent: byteSize
+  codeType: Function
 */
 byteSize.defaultOptions = function (options) {
   defaultOptions = options;

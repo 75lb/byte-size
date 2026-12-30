@@ -14,7 +14,7 @@ test.set('metric 1000', function () {
   a.equal(result.value, '1')
   a.equal(result.unit, 'kB')
 })
-test.set('metric -1000', function () {
+test.set('metric -1000, negative prefix', function () {
   const result = byteSize(-1000)
   a.equal(result.value, '-1')
   a.equal(result.unit, 'kB')
@@ -317,10 +317,10 @@ test.set('toString 2', function () {
 test.set('use custom table 1', function () {
   const customUnits = {
     test: [
-      { from: 0   , to: 1e3 , unit: '' },
-      { from: 1e3 , to: 1e6 , unit: 'K', long: 'thousand' },
-      { from: 1e6 , to: 1e9 , unit: 'Mn', long: 'million' },
-      { from: 1e9 , to: 1e12, unit: 'Bn', long: 'billion' }
+      { from: 0, to: 1e3, unit: '' },
+      { from: 1e3, to: 1e6, unit: 'K', long: 'thousand' },
+      { from: 1e6, to: 1e9, unit: 'Mn', long: 'million' },
+      { from: 1e9, to: 1e12, unit: 'Bn', long: 'billion' }
     ]
   }
   const result = byteSize(100, { customUnits, units: 'test' })
@@ -331,10 +331,10 @@ test.set('use custom table 1', function () {
 test.set('use custom table 2', function () {
   const customUnits = {
     test: [
-      { from: 0   , to: 1e3 , unit: '' },
-      { from: 1e3 , to: 1e6 , unit: 'K', long: 'thousand' },
-      { from: 1e6 , to: 1e9 , unit: 'Mn', long: 'million' },
-      { from: 1e9 , to: 1e12, unit: 'Bn', long: 'billion' }
+      { from: 0, to: 1e3, unit: '' },
+      { from: 1e3, to: 1e6, unit: 'K', long: 'thousand' },
+      { from: 1e6, to: 1e9, unit: 'Mn', long: 'million' },
+      { from: 1e9, to: 1e12, unit: 'Bn', long: 'billion' }
     ]
   }
   const result = byteSize(10000, { customUnits, units: 'test' })
@@ -345,10 +345,10 @@ test.set('use custom table 2', function () {
 test.set('custom table - no unit value specified, use default', function () {
   const customUnits = {
     test: [
-      { from: 0   , to: 1e3 , unit: '' },
-      { from: 1e3 , to: 1e6 , unit: 'K', long: 'thousand' },
-      { from: 1e6 , to: 1e9 , unit: 'Mn', long: 'million' },
-      { from: 1e9 , to: 1e12, unit: 'Bn', long: 'billion' }
+      { from: 0, to: 1e3, unit: '' },
+      { from: 1e3, to: 1e6, unit: 'K', long: 'thousand' },
+      { from: 1e6, to: 1e9, unit: 'Mn', long: 'million' },
+      { from: 1e9, to: 1e12, unit: 'Bn', long: 'billion' }
     ]
   }
   const result = byteSize(100, { customUnits })
@@ -482,6 +482,26 @@ test.set('handle scenario where input value is rounded up into the range above 4
   const string = result.toString()
   a.deepEqual(Object.assign({}, result), { value: '1', unit: 'MiB', long: 'mebibytes' })
   a.equal(string, '1 MiB')
+})
+
+/* https://github.com/75lb/byte-size/issues/18 */
+skip.set('TODO: Passing customUnits to one call changes the default metric table for later calls', async function () {
+  const defaultResult = byteSize(1500, { locale: 'en-US' }) // 1.5 kB
+
+  const updatedResult = byteSize(1500, {
+    locale: 'en-US',
+    units: 'metric',
+    customUnits: { metric: [{ from: 1000, to: 1e6, unit: 'KB', long: 'kilobytes' }] }
+  }) // 1.5 KB
+
+  const defaultResult2 = byteSize(1500, { locale: 'en-US' }) // 1.5 KB (expected 1.5 kB)
+  const defaultResult3 = byteSize(500, { locale: 'en-US' }) // '' (expected 'B')
+  this.data = { defaultResult, updatedResult, defaultResult2, defaultResult3 }
+})
+
+test.set('Custom signDisplay', async function () {
+  a.equal(byteSize(10, { numberFormat: { signDisplay: 'always' }}).value, '+10')
+  a.equal(byteSize(-10, { numberFormat: { signDisplay: 'always' }}).value, '-10')
 })
 
 export { test, only, skip }
