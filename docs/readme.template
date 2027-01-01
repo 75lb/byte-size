@@ -8,7 +8,26 @@
 
 # byte-size
 
-An isomorphic, load-anywhere function to convert a bytes value (e.g. \`3456\`) to a human-readable string (\`'3.5 kB'\`). Choose either [metric or IEC, decimal or octet units](https://en.wikipedia.org/wiki/Gigabyte) (summarised below) or specify your own custom units.
+An isomorphic, load-anywhere function to convert a bytes value (e.g. \`3456\`) to a human-readable string (\`'3.5 kB'\`). Choose either metric or IEC, decimal or octet units](https://en.wikipedia.org/wiki/Gigabyte) (summarised below) or specify your own custom units.
+
+## Synopsis
+
+<table>
+  <thead>
+    <tr><th>Code</th><th>Output</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>byteSize(1580)</td>
+      <td>{ value: '1.6', unit: 'kB', long: 'kilobytes' }</td>
+    </tr>
+    <tr>
+      <td>byteSize(1580).toString()</td>
+      <td>1.6 kB</td>
+    </tr>
+  </tbody>
+</table>
+
 
 Value  | Metric (decimal) | Metric (octet) |
 -----  | ------------- | -------------- |
@@ -34,7 +53,7 @@ Value  | IEC (decimal) | IEC (octet)   |
 
 ## Synopsis
 
-By default, \`byteSize\` converts the input number to a human readable string with metric units and a precision of 1.
+By default, \`byteSize\` converts the input number to a human readable string with metric units and a precision of 1 (one decimal place).
 
 \`\`\`js
 > const byteSize = require('byte-size')
@@ -50,7 +69,7 @@ The object returned by \`byteSize\` defines a \`toString\` method therefore can 
 'Filesize: 12.4 kB'
 \`\`\`
 
-Override the default \`toString\` behaviour by setting [\`options.toStringFn\`](#bytesizebytes-options--object-).
+Override the default \`toString\` behaviour by setting `options.toStringFn\`.
 
 \`\`\`js
 > function toStringFn () {
@@ -74,7 +93,7 @@ Beside the default of \`metric\`, there are three other built-in units available
 { value: '1.6', unit: 'ko', long: 'kilooctets' }
 \`\`\`
 
-You can adjust the \`precision\`.
+You can adjust the number of decimal places with \`precision\`.
 
 \`\`\`js
 > byteSize(1580, { units: 'iec', precision: 3 })
